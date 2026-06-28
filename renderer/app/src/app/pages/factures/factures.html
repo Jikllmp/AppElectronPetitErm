@@ -1,0 +1,78 @@
+<div class="entete-page">
+  <h2>Factures</h2>
+  <p>Creez des factures et suivez leur statut.</p>
+</div>
+
+<div class="carte" style="margin-bottom: 20px;">
+  <h3 class="titre-carte">Nouvelle facture</h3>
+  <form [formGroup]="formulaire" (ngSubmit)="creerFacture()">
+    <div class="formulaire" style="margin-bottom: 14px;">
+      <div class="champ">
+        <label>Client</label>
+        <select formControlName="clientId">
+          <option [ngValue]="null" disabled>Choisir un client</option>
+          @for (client of clientService.clients(); track client.id) {
+            <option [ngValue]="client.id">{{ client.nom }}</option>
+          }
+        </select>
+      </div>
+      <div class="champ">
+        <label>Date d'echeance</label>
+        <input formControlName="dateEcheance" type="date" />
+      </div>
+    </div>
+
+    <div formArrayName="lignes" class="liste-lignes">
+      @for (ligne of lignesFormArray.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="ligne-facture">
+          <select formControlName="produitId">
+            <option [ngValue]="null" disabled>Produit</option>
+            @for (produit of produitService.produits(); track produit.id) {
+              <option [ngValue]="produit.id">{{ produit.nom }} - {{ produit.prixUnitaire }} EUR</option>
+            }
+          </select>
+          <input formControlName="quantite" type="number" placeholder="Quantite" min="1" />
+          <button type="button" class="bouton bouton-danger bouton-petit" (click)="retirerLigne(i)">Retirer</button>
+        </div>
+      }
+    </div>
+
+    <button type="button" class="bouton bouton-secondaire" style="margin-top: 8px;" (click)="ajouterLigne()">+ Ajouter une ligne</button>
+
+    <div class="pied-formulaire">
+      <span class="total-estime">Total estime : <strong>{{ totalEstime() }} EUR</strong></span>
+      <button type="submit" class="bouton bouton-primaire" [disabled]="formulaire.invalid || lignesFormArray.length === 0">
+        Creer la facture
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="carte">
+  <table>
+    <thead>
+      <tr>
+        <th>Numero</th>
+        <th>Client</th>
+        <th>Statut</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (facture of factureService.factures(); track facture.id) {
+        <tr>
+          <td>{{ facture.numero }}</td>
+          <td>{{ facture.client.nom }}</td>
+          <td><span class="etiquette" [class]="classeEtiquette(facture.statut)">{{ facture.statut }}</span></td>
+          <td style="text-align: right;">
+            <button class="bouton bouton-secondaire bouton-petit" (click)="changerStatut(facture.id, 'ENVOYEE')">Envoyee</button>
+            <button class="bouton bouton-secondaire bouton-petit" (click)="changerStatut(facture.id, 'PAYEE')">Payee</button>
+            <button class="bouton bouton-danger bouton-petit" (click)="supprimer(facture.id)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4" class="vide">Aucune facture pour le moment.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,72 @@
+<div class="entete-page">
+  <h2>Produits</h2>
+  <p>Catalogue des produits et services facturables.</p>
+</div>
+
+<div class="grille-haut">
+  <div class="carte">
+    <h3 class="titre-carte">Nouveau produit</h3>
+    <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="ajouter()">
+      <div class="champ">
+        <label>Nom</label>
+        <input formControlName="nom" placeholder="Nom du produit" />
+      </div>
+      <div class="champ">
+        <label>Prix unitaire</label>
+        <input formControlName="prixUnitaire" type="number" placeholder="0.00" />
+      </div>
+      <button type="submit" class="bouton bouton-primaire" [disabled]="formulaire.invalid">Ajouter</button>
+    </form>
+  </div>
+
+  <div class="carte">
+    <h3 class="titre-carte">Nouvelle categorie</h3>
+    <form class="formulaire" [formGroup]="formulaireCategorie" (ngSubmit)="ajouterCategorie()">
+      <div class="champ">
+        <label>Nom</label>
+        <input formControlName="nom" placeholder="Ex: Service" />
+      </div>
+      <button type="submit" class="bouton bouton-primaire" [disabled]="formulaireCategorie.invalid">Ajouter</button>
+    </form>
+  </div>
+</div>
+
+<div class="carte">
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Prix</th>
+        <th>Categories</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (produit of produitService.produits(); track produit.id) {
+        <tr>
+          <td>{{ produit.nom }}</td>
+          <td>{{ produit.prixUnitaire }} EUR</td>
+          <td>
+            <div class="cases-categories">
+              @for (categorie of categorieService.categories(); track categorie.id) {
+                <label class="case-categorie">
+                  <input
+                    type="checkbox"
+                    [checked]="estLiee(produit, categorie.id)"
+                    (change)="basculerCategorie(produit.id, categorie.id, $event)"
+                  />
+                  {{ categorie.nom }}
+                </label>
+              }
+            </div>
+          </td>
+          <td style="text-align: right;">
+            <button class="bouton bouton-danger bouton-petit" (click)="supprimer(produit.id)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4" class="vide">Aucun produit pour le moment.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,72 @@
+.grille-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.carte-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.etiquette-stat {
+  font-size: 12px;
+  color: var(--couleur-texte-doux);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.valeur-stat {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.valeur-stat.alerte {
+  color: var(--couleur-erreur);
+}
+
+.carte-graphique {
+  margin-top: 4px;
+}
+
+.titre-carte {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.graphique-barres {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 200px;
+  gap: 24px;
+  padding: 0 16px;
+}
+
+.colonne-barre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.valeur-barre {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.barre {
+  width: 100%;
+  max-width: 60px;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease;
+  min-height: 4px;
+}
+
+.legende-barre {
+  font-size: 12px;
+  color: var(--couleur-texte-doux);
+}

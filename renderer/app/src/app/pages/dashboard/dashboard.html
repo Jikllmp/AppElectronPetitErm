@@ -1,0 +1,45 @@
+<div class="entete-page">
+  <h2>Dashboard</h2>
+  <p>Vue d'ensemble de votre activite.</p>
+</div>
+
+@if (dashboardService.statistiques(); as stats) {
+  <div class="grille-stats">
+    <div class="carte carte-stat">
+      <span class="etiquette-stat">Chiffre d'affaires du mois</span>
+      <span class="valeur-stat">{{ stats.chiffreAffairesMois }} EUR</span>
+    </div>
+    <div class="carte carte-stat">
+      <span class="etiquette-stat">Factures impayees</span>
+      <span class="valeur-stat alerte">{{ stats.nombreFacturesImpayees }}</span>
+    </div>
+    <div class="carte carte-stat">
+      <span class="etiquette-stat">Clients</span>
+      <span class="valeur-stat">{{ stats.nombreClients }}</span>
+    </div>
+    <div class="carte carte-stat">
+      <span class="etiquette-stat">Produits</span>
+      <span class="valeur-stat">{{ stats.nombreProduits }}</span>
+    </div>
+  </div>
+} @else {
+  <p class="vide">Chargement des statistiques...</p>
+}
+
+<div class="carte carte-graphique">
+  <h3 class="titre-carte">Factures par statut</h3>
+
+  <div class="graphique-barres">
+    @for (barre of repartitionStatuts(); track barre.statut) {
+      <div class="colonne-barre">
+        <span class="valeur-barre">{{ barre.total }}</span>
+        <div
+          class="barre"
+          [style.height.px]="hauteurBarre(barre.total)"
+          [style.background]="barre.couleur"
+        ></div>
+        <span class="legende-barre">{{ barre.statut }}</span>
+      </div>
+    }
+  </div>
+</div>

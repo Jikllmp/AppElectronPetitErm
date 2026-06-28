@@ -1,0 +1,9 @@
+﻿node_modules/
+dist/
+renderer/app/node_modules/
+renderer/app/dist/
+renderer/app/.angular/
+*.db
+*.db-journal
+.env
+*.log

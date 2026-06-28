@@ -1,0 +1,231 @@
+/*
+ * STYLES.CSS
+ *
+ * Feuille de style globale de l'application. Definit les variables de
+ * couleur (palette), et les classes reutilisables communes a toutes les
+ * pages : boutons, cartes, tableaux, formulaires, notifications.
+ * Chaque page a en plus son propre fichier .css pour ses besoins specifiques.
+ */
+
+:root {
+  --couleur-fond: #f4f5f7;
+  --couleur-carte: #ffffff;
+  --couleur-bordure: #e2e5eb;
+  --couleur-texte: #1f2430;
+  --couleur-texte-doux: #6b7280;
+  --couleur-primaire: #4338ca;
+  --couleur-primaire-hover: #362f9e;
+  --couleur-succes: #16a34a;
+  --couleur-erreur: #dc2626;
+  --couleur-avertissement: #d97706;
+  --rayon: 10px;
+  --ombre: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-size: 14px;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--couleur-primaire);
+  text-decoration: none;
+}
+
+.carte {
+  background: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 20px;
+}
+
+.entete-page {
+  margin-bottom: 20px;
+}
+
+.entete-page h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.entete-page p {
+  color: var(--couleur-texte-doux);
+  font-size: 13px;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.bouton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bouton-primaire {
+  background: var(--couleur-primaire);
+  color: white;
+}
+
+.bouton-primaire:hover:not(:disabled) {
+  background: var(--couleur-primaire-hover);
+}
+
+.bouton-secondaire {
+  background: var(--couleur-carte);
+  color: var(--couleur-texte);
+  border-color: var(--couleur-bordure);
+}
+
+.bouton-secondaire:hover:not(:disabled) {
+  background: #f0f1f4;
+}
+
+.bouton-danger {
+  background: #fef2f2;
+  color: var(--couleur-erreur);
+  border-color: #fecaca;
+}
+
+.bouton-danger:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.bouton-petit {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.champ label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--couleur-texte-doux);
+}
+
+.champ input,
+.champ select {
+  padding: 8px 10px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  font-size: 13px;
+  background: white;
+  color: var(--couleur-texte);
+}
+
+.champ input:focus,
+.champ select:focus {
+  outline: 2px solid var(--couleur-primaire);
+  outline-offset: -1px;
+}
+
+.formulaire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--couleur-texte-doux);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--couleur-bordure);
+  font-size: 13px;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #fafbfc;
+}
+
+.etiquette {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.etiquette-brouillon { background: #f1f2f4; color: #4b5563; }
+.etiquette-envoyee { background: #e0e7ff; color: #3730a3; }
+.etiquette-payee { background: #dcfce7; color: #166534; }
+.etiquette-retard { background: #fee2e2; color: #991b1b; }
+
+.notifications {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.notification {
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: var(--ombre);
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  min-width: 220px;
+}
+
+.notification-succes { background: var(--couleur-succes); }
+.notification-erreur { background: var(--couleur-erreur); }
+
+.vide {
+  text-align: center;
+  color: var(--couleur-texte-doux);
+  padding: 24px;
+  font-size: 13px;
+}

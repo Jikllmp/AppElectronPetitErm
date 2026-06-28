@@ -1,0 +1,51 @@
+<div class="entete-page">
+  <h2>Clients</h2>
+  <p>Gerez la liste de vos clients.</p>
+</div>
+
+<div class="carte" style="margin-bottom: 20px;">
+  <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="valider()">
+    <div class="champ">
+      <label>Nom</label>
+      <input formControlName="nom" placeholder="Nom du client" />
+    </div>
+    <div class="champ">
+      <label>Email</label>
+      <input formControlName="email" placeholder="email@exemple.com" />
+    </div>
+    <div class="champ">
+      <label>Adresse</label>
+      <input formControlName="adresse" placeholder="Adresse" />
+    </div>
+    <button type="submit" class="bouton bouton-primaire" [disabled]="formulaire.invalid">
+      {{ clientEnEdition() ? 'Modifier' : 'Ajouter' }}
+    </button>
+    @if (clientEnEdition()) {
+      <button type="button" class="bouton bouton-secondaire" (click)="annulerEdition()">Annuler</button>
+    }
+  </form>
+</div>
+
+<div class="carte">
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Adresse</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (client of clientService.clients(); track client.id) {
+        <app-ligne-client
+          [client]="client"
+          (modifierDemande)="commencerEdition($event)"
+          (supprimerDemande)="supprimer($event)"
+        />
+      } @empty {
+        <tr><td colspan="4" class="vide">Aucun client pour le moment.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

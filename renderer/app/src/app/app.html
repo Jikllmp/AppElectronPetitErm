@@ -1,0 +1,24 @@
+<div class="mise-en-page">
+  <aside class="barre-laterale">
+    <div class="logo">Facturation</div>
+    <nav>
+      <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/clients" routerLinkActive="actif">Clients</a>
+      <a routerLink="/produits" routerLinkActive="actif">Produits</a>
+      <a routerLink="/factures" routerLinkActive="actif">Factures</a>
+      <a routerLink="/historique" routerLinkActive="actif">Historique</a>
+    </nav>
+  </aside>
+
+  <main class="contenu">
+    <router-outlet />
+  </main>
+</div>
+
+<div class="notifications">
+  @for (message of notification.messages(); track message.id) {
+    <div class="notification" [class.notification-succes]="message.type === 'succes'" [class.notification-erreur]="message.type === 'erreur'">
+      {{ message.texte }}
+    </div>
+  }
+</div>

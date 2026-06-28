@@ -1,0 +1,51 @@
+.mise-en-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.barre-laterale {
+  width: 220px;
+  background: #1a1c29;
+  color: white;
+  padding: 20px 0;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 0 20px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+.barre-laterale nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 12px;
+}
+
+.barre-laterale nav a {
+  color: rgba(255, 255, 255, 0.75);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.barre-laterale nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+}
+
+.barre-laterale nav a.actif {
+  background: var(--couleur-primaire);
+  color: white;
+}
+
+.contenu {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+}

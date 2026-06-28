@@ -1,0 +1,25 @@
+.grille-haut {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.titre-carte {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.cases-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.case-categorie {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--couleur-texte-doux);
+}
